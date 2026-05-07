@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Arcway — Join the Waitlist</title>
   <meta name="description" content="AI-powered interview practice for students and early-career professionals. Join the waitlist for early access."/>
+  <link rel="icon" type="image/png" href="https://i.imgur.com/Qvz76fH.png"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
   <style>
@@ -34,7 +36,7 @@
       overflow-x: hidden;
     }
 
-    /* ── Noise texture overlay ── */
+    /* Noise texture overlay */
     body::before {
       content: '';
       position: fixed;
@@ -45,7 +47,7 @@
       opacity: 0.4;
     }
 
-    /* ── Ambient glow ── */
+    /* Ambient glow */
     .glow {
       position: fixed;
       width: 600px;
@@ -69,7 +71,7 @@
       z-index: 0;
     }
 
-    /* ── Animated particles canvas ── */
+    /* Particles canvas */
     #particles {
       position: fixed;
       inset: 0;
@@ -78,7 +80,7 @@
       opacity: 0.5;
     }
 
-    /* ── Layout ── */
+    /* Layout */
     .page {
       position: relative;
       z-index: 1;
@@ -88,7 +90,7 @@
       grid-template-rows: auto 1fr auto;
     }
 
-    /* ── Nav ── */
+    /* Nav */
     nav {
       grid-column: 1 / -1;
       padding: 24px 56px;
@@ -102,13 +104,20 @@
     .nav-logo {
       display: flex;
       align-items: center;
+      gap: 12px;
       text-decoration: none;
     }
-    /* CHANGE: logo only, no wordmark, bigger */
     .nav-logo img {
-      width: 72px;
-      height: 72px;
+      width: 36px;
+      height: 36px;
       object-fit: contain;
+    }
+    .nav-logo-text {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.3px;
     }
 
     .nav-badge {
@@ -133,7 +142,7 @@
       animation: pulse 2s infinite;
     }
 
-    /* ── Left: hero content ── */
+    /* Hero */
     .hero {
       padding: 56px 56px 72px;
       display: flex;
@@ -160,7 +169,6 @@
       opacity: 0.6;
     }
 
-    /* CHANGE: bigger headline */
     h1 {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 72px;
@@ -175,7 +183,6 @@
       color: var(--amber);
     }
 
-    /* CHANGE: bigger body text */
     .hero-sub {
       font-size: 18px;
       color: var(--muted);
@@ -184,28 +191,7 @@
       margin-bottom: 48px;
     }
 
-    /* ── Stats row ── */
-    .stats {
-      display: flex;
-      gap: 32px;
-      padding-top: 40px;
-      border-top: 1px solid var(--border);
-    }
-    .stat-number {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 26px;
-      font-weight: 800;
-      color: var(--text);
-      letter-spacing: -0.5px;
-    }
-    .stat-number span { color: var(--amber); }
-    .stat-label {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    /* ── Pill tags ── */
+    /* Tags */
     .tags {
       display: flex;
       flex-wrap: wrap;
@@ -221,7 +207,91 @@
       color: var(--muted);
     }
 
-    /* ── Right: form panel ── */
+    /* ── Insider block (replaces stats row) ── */
+    .insider-block {
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+    }
+    .insider-header {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+    .insider-count {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--amber);
+      background: var(--amber-t);
+      border: 1px solid var(--amber-b);
+      border-radius: 20px;
+      padding: 3px 10px;
+      letter-spacing: 0.2px;
+    }
+    .insider-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.3px;
+    }
+    .insider-sub {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 380px;
+      margin-bottom: 20px;
+    }
+    .insider-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .insider-card {
+      background: var(--raised);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+    .insider-card:hover {
+      border-color: var(--amber-b);
+    }
+    .insider-card-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--amber-t);
+      border: 1px solid var(--amber-b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .insider-card-icon svg {
+      width: 15px;
+      height: 15px;
+    }
+    .insider-card-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .insider-card-desc {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Form panel */
     .form-panel {
       padding: 72px 56px 72px 48px;
       display: flex;
@@ -231,7 +301,6 @@
       animation: fadeUp 0.7s ease 0.2s both;
     }
 
-    /* UNCHANGED from original working version */
     .form-card {
       background: var(--raised);
       border: 1px solid var(--border);
@@ -307,7 +376,7 @@
     }
     .perk-text strong { color: var(--text); font-weight: 500; }
 
-    /* ── Footer ── */
+    /* Footer */
     footer {
       grid-column: 1 / -1;
       padding: 20px 56px;
@@ -319,10 +388,13 @@
     }
     .footer-left { font-size: 11px; color: var(--ghost); }
     .footer-right { font-size: 11px; color: var(--ghost); }
-    .footer-right a { color: var(--ghost); text-decoration: none; }
+    .footer-right a {
+      color: var(--ghost);
+      text-decoration: none;
+    }
     .footer-right a:hover { color: var(--muted); }
 
-    /* ── Animations ── */
+    /* Animations */
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(20px); }
       to   { opacity: 1; transform: translateY(0); }
@@ -336,14 +408,16 @@
       50%       { opacity: 0.4; }
     }
 
-    /* ── Responsive ── */
+    /* Responsive */
     @media (max-width: 900px) {
       .page { grid-template-columns: 1fr; }
       nav { padding: 20px 24px; }
       .hero { padding: 48px 24px 36px; }
       h1 { font-size: 44px; letter-spacing: -1px; }
       .hero-sub { font-size: 15px; }
-      .stats { gap: 24px; }
+      .insider-block { padding-top: 32px; }
+      .insider-label { font-size: 16px; }
+      .insider-cards { grid-template-columns: 1fr; }
       .form-panel { padding: 0 24px 48px; border-left: none; border-top: 1px solid var(--border); }
       .form-card { padding: 28px 24px; }
       footer { padding: 20px 24px; flex-direction: column; gap: 8px; text-align: center; }
@@ -358,27 +432,26 @@
 
 <div class="page">
 
-  <!-- Nav: logo only, no wordmark -->
+  <!-- Nav -->
   <nav>
     <a class="nav-logo" href="#">
       <img src="https://i.imgur.com/Qvz76fH.png" alt="Arcway"/>
+      <span class="nav-logo-text">Arcway</span>
     </a>
-    <div class="nav-badge">Early Access Open</div>
+    <div class="nav-badge">Waitlist Open</div>
   </nav>
 
   <!-- Hero -->
   <section class="hero">
     <div class="eyebrow">
       <span class="eyebrow-line"></span>
-      Interview Practice, Reimagined
+      Built for students. Tuned to your role.
     </div>
 
-    <h1>Ace the interview.<br/><em>Land the role.</em></h1>
+    <h1>Own the interview.<br/><em>Earn the role.</em></h1>
 
     <p class="hero-sub">
-      Arcway helps students and early-career professionals walk into interviews
-      with real confidence. Practice on your own time, get honest feedback on
-      your answers, and show up ready for anything.
+      Arcway helps turn interviews into offers. Questions built for your role, target companies and feedback on exactly what to fix.
     </p>
 
     <div class="tags">
@@ -388,23 +461,48 @@
       <div class="tag">Early-Career Focused</div>
     </div>
 
-    <div class="stats">
-      <div class="stat-item">
-        <div class="stat-number">Free<span>*</span></div>
-        <div class="stat-label">for early access users</div>
+    <!-- Insider block — replaces stats row -->
+    <div class="insider-block">
+      <div class="insider-header">
+        <span class="insider-count">100 spots only</span>
+        <span class="insider-label">You're early. That matters.</span>
       </div>
-      <div class="stat-item">
-        <div class="stat-number">Real<span>-</span>time</div>
-        <div class="stat-label">AI interview feedback</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-number">0–5<span>yr</span></div>
-        <div class="stat-label">experience, built for you</div>
+      <p class="insider-sub">
+        We're bringing in our first 100 users before public launch. No algorithms. No waitlist lottery. You sign up, you're in — and you help shape what Arcway becomes.
+      </p>
+      <div class="insider-cards">
+        <div class="insider-card">
+          <div class="insider-card-icon">
+            <svg viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M7.5 1.5C4.19 1.5 1.5 4.19 1.5 7.5S4.19 13.5 7.5 13.5 13.5 10.81 13.5 7.5 10.81 1.5 7.5 1.5zm0 10.5c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm.75-3.75h-1.5V4.5h1.5v3.75z" fill="#c8883a"/>
+            </svg>
+          </div>
+          <div class="insider-card-title">Free full access</div>
+          <div class="insider-card-desc">At launch — no credit card, no catch, no expiry</div>
+        </div>
+        <div class="insider-card">
+          <div class="insider-card-icon">
+            <svg viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M7.5 1C3.91 1 1 3.91 1 7.5c0 1.27.36 2.45.97 3.46L1 14l3.04-.97C5.05 13.64 6.23 14 7.5 14c3.59 0 6.5-2.91 6.5-6.5S11.09 1 7.5 1zm3.25 8.9l-.93.34c-.38.14-.8.05-1.09-.22a10.6 10.6 0 01-1.75-2.27c-.2-.38-.14-.84.14-1.15l.27-.3c.28-.31.28-.78 0-1.09l-.93-1.03a.72.72 0 00-1.04 0l-.41.45c-.4.44-.52 1.06-.3 1.61a11.9 11.9 0 004.4 5.27c.48.32 1.1.3 1.55-.05l.45-.36a.72.72 0 00.07-1.04l-.43-.16z" fill="#c8883a"/>
+            </svg>
+          </div>
+          <div class="insider-card-title">Direct line to us</div>
+          <div class="insider-card-desc">Your feedback shapes what gets built next</div>
+        </div>
+        <div class="insider-card">
+          <div class="insider-card-icon">
+            <svg viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M7.5 1.5l1.59 3.22 3.55.52-2.57 2.5.61 3.54L7.5 9.52 4.32 11.28l.61-3.54-2.57-2.5 3.55-.52L7.5 1.5z" fill="#c8883a"/>
+            </svg>
+          </div>
+          <div class="insider-card-title">First to everything</div>
+          <div class="insider-card-desc">New features reach you before anyone else</div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Form panel — unchanged from original -->
+  <!-- Form panel -->
   <section class="form-panel">
     <div class="form-card">
       <div class="form-title">Join the Waitlist</div>
@@ -415,7 +513,6 @@
           data-tally-src="https://tally.so/embed/gDNlBd?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
           loading="lazy"
           width="100%"
-          height="184"
           frameborder="0"
           marginheight="0"
           marginwidth="0"
@@ -463,7 +560,7 @@
 
 </div>
 
-<!-- Tally embed script — unchanged from original -->
+<!-- Tally embed script -->
 <script>
   var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function(e){e.src=e.dataset.tallySrc}))};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}
 </script>
